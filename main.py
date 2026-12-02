@@ -1,6 +1,6 @@
 import json,os,urllib.request as U
 E=os.environ.get("MAKEFUN_ENV_URL") or exit("no env")
-BUDGET=35000;MATE=100000;INF=10**9
+BUDGET=35000;MATE=100000
 def _sq(r,f):
  return r*4+(f-(r&1))//2 if 0<=r<8 and 0<=f<8 else -1
 N=[tuple((_sq(r+dr,f+df),_sq(r+2*dr,f+2*df)) for dr,df in ((1,-1),(1,1),(-1,-1),(-1,1))) for r,f in ((i//4,2*(i%4)+(i//4&1)) for i in range(32))]
@@ -75,7 +75,7 @@ def srch(B,s,d,a,b,ply,nc):
  ms=gen(B,s)
  if not ms:return -MATE+ply
  if d==0:return qs(B,s,a,b,ply,nc)
- ms=order(B,s,ms,ply,tm) if len(ms)>1 else ms;best=-INF;bm=None;ao=a
+ ms=order(B,s,ms,ply,tm) if len(ms)>1 else ms;best=-MATE;bm=None;ao=a
  for mv in ms:
   info=apply(B,mv);v=-srch(B,-s,d-1,-b,-a,ply+1,0 if mv[1] else nc+1);undo(B,mv,info)
   if v>best:best=v;bm=mv[0]
@@ -92,9 +92,9 @@ def root(B,s,nc):
  ND[0]=0;TT.clear();KILL.clear();best=ms[0];d=1
  while d<=40:
   try:
-   bv=-INF;bm=None
+   bv=-MATE;bm=None
    for mv in order(B,s,ms,0,best[0]):
-    info=apply(B,mv);v=-srch(B,-s,d-1,-INF,INF,1,0 if mv[1] else nc+1);undo(B,mv,info)
+    info=apply(B,mv);v=-srch(B,-s,d-1,-MATE,MATE,1,0 if mv[1] else nc+1);undo(B,mv,info)
     if v>bv:bv=v;bm=mv
    best=bm
   except Ab:
